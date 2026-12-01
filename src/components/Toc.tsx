@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'wouter'
 import { extractHeadings } from '../util/markdown/index.ts'
+import { LatexText } from './LatexText.tsx'
 
 interface TocProps {
   /** Raw markdown source of the page/chapter currently being viewed. */
@@ -36,7 +37,9 @@ export function Toc({ content, basePath, chapters }: TocProps) {
         <ul>
           {parsedSections.map((section) => (
             <li key={section.slug}>
-              <a href={`${basePath}#${section.slug}`}>{section.text}</a>
+              <a href={`${basePath}#${section.slug}`}>
+                <LatexText text={section.text} />
+              </a>
             </li>
           ))}
         </ul>
@@ -46,7 +49,9 @@ export function Toc({ content, basePath, chapters }: TocProps) {
           .filter((heading) => heading.depth > 1)
           .map((heading) => (
             <li key={heading.slug} style={{ paddingLeft: (heading.depth - 2) * 12 }}>
-              <a href={`${basePath}#${heading.slug}`}>{heading.text}</a>
+              <a href={`${basePath}#${heading.slug}`}>
+                <LatexText text={heading.text} />
+              </a>
             </li>
           ))}
       </ul>
