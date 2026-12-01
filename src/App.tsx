@@ -1,5 +1,5 @@
 import { Route, Router, Switch } from 'wouter'
-import { ComponentPage, HomePage } from './components/index.ts'
+import { ComponentPage, ComponentRawView, HomePage } from './components/index.ts'
 
 // Vite's `base` (see vite.config.ts) is the app's deploy path; strip the
 // trailing slash since wouter expects a bare prefix like "/datasheet_archiver".
@@ -10,6 +10,8 @@ function App() {
     <Router base={base}>
       <Switch>
         <Route path="/" component={HomePage} />
+        <Route path="/component/:id/:chapter/raw" component={ComponentRawView} />
+        <Route path="/component/:id/raw" component={ComponentRawView} />
         <Route path="/component/:id" component={ComponentPage} />
         <Route path="/component/:id/:chapter" component={ComponentPage} />
         <Route>
