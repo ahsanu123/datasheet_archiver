@@ -1,0 +1,18 @@
+/* Minimal global styles. We don't aim for a full design system yet — this
+   just restores native-looking table borders for datasheet tables (which
+   render as plain unstyled <table> by default in modern browsers). */
+table {
+  border-collapse: collapse;
+}
+
+table,
+th,
+td {
+  border: 1px solid #999;
+}
+
+th,
+td {
+  padding: 4px 8px;
+  text-align: left;
+}

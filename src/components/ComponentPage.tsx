@@ -36,19 +36,21 @@ export function ComponentPage() {
 
   const basePath = getComponentBasePath(component.id, activeChapter)
 
+  // Explicit (file-based) chapters, when this component's datasheet is split
+  // across multiple markdown files; Toc falls back to parsing `#` headers
+  // out of `content` itself when this is undefined.
+  const getTocChapters = () =>
+    chapters.length > 0
+      ? { ids: chapters, active: activeChapter, componentPath: `/component/${component.id}` }
+      : undefined
+
   return (
     <div style={{ display: 'flex', gap: '2rem' }}>
-      <aside>
+      <aside
+        style={{ position: 'sticky', top: '1rem', alignSelf: 'flex-start', maxHeight: '100vh', minWidth: '350px', overflowY: 'auto' }}
+      >
         <Link href="/">← Back to search</Link>
-        <Toc
-          content={content}
-          basePath={basePath}
-          chapters={
-            chapters.length > 0
-              ? { ids: chapters, active: activeChapter, componentPath: `/component/${component.id}` }
-              : undefined
-          }
-        />
+        <Toc content={content} basePath={basePath} chapters={getTocChapters()} />
       </aside>
       <main>
         <MarkdownView content={content} />

@@ -13,24 +13,42 @@ interface TocProps {
 
 export function Toc({ content, basePath, chapters }: TocProps) {
   const headings = useMemo(() => extractHeadings(content), [content])
+  const explicitChapters = chapters && chapters.ids.length > 0 ? chapters : undefined
+  // No file-based chapters to list (e.g. a large single-page datasheet like
+  // NCP133-D.md) — fall back to parsing top-level `#` headers as chapter-like sections.
+  const parsedSections = useMemo(
+    () => (explicitChapters ? [] : headings.filter((heading) => heading.depth === 1)),
+    [explicitChapters, headings],
+  )
 
   return (
     <nav aria-label="Table of contents">
-      {chapters && chapters.ids.length > 0 && (
+      {explicitChapters && (
         <ul>
-          {chapters.ids.map((chapter) => (
-            <li key={chapter} aria-current={chapter === chapters.active ? 'page' : undefined}>
-              <Link href={`${chapters.componentPath}/${chapter}`}>{chapter}</Link>
+          {explicitChapters.ids.map((chapter) => (
+            <li key={chapter} aria-current={chapter === explicitChapters.active ? 'page' : undefined}>
+              <Link href={`${explicitChapters.componentPath}/${chapter}`}>{chapter}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!explicitChapters && parsedSections.length > 0 && (
+        <ul>
+          {parsedSections.map((section) => (
+            <li key={section.slug}>
+              <a href={`${basePath}#${section.slug}`}>{section.text}</a>
             </li>
           ))}
         </ul>
       )}
       <ul>
-        {headings.map((heading) => (
-          <li key={heading.slug} style={{ paddingLeft: (heading.depth - 2) * 12 }}>
-            <Link href={`${basePath}#${heading.slug}`}>{heading.text}</Link>
-          </li>
-        ))}
+        {headings
+          .filter((heading) => heading.depth > 1)
+          .map((heading) => (
+            <li key={heading.slug} style={{ paddingLeft: (heading.depth - 2) * 12 }}>
+              <a href={`${basePath}#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
       </ul>
     </nav>
   )
