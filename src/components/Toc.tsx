@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'wouter'
 import { extractHeadings } from '../util/markdown/index.ts'
+import { getDeployBasePath } from '../util/url/index.ts'
 import { LatexText } from './LatexText.tsx'
 
 interface TocProps {
@@ -21,6 +22,10 @@ export function Toc({ content, basePath, chapters }: TocProps) {
     () => (explicitChapters ? [] : headings.filter((heading) => heading.depth === 1)),
     [explicitChapters, headings],
   )
+  // Native `<a href>` anchors (below) aren't routed through wouter's `Link`,
+  // so unlike `componentPath` further down, they need the deploy base path
+  // prepended manually or they'll resolve against the domain root.
+  const deployedBasePath = `${getDeployBasePath()}${basePath}`
 
   return (
     <nav aria-label="Table of contents">
@@ -37,7 +42,7 @@ export function Toc({ content, basePath, chapters }: TocProps) {
         <ul>
           {parsedSections.map((section) => (
             <li key={section.slug}>
-              <a href={`${basePath}#${section.slug}`}>
+              <a href={`${deployedBasePath}#${section.slug}`}>
                 <LatexText text={section.text} />
               </a>
             </li>
@@ -49,7 +54,7 @@ export function Toc({ content, basePath, chapters }: TocProps) {
           .filter((heading) => heading.depth > 1)
           .map((heading) => (
             <li key={heading.slug} style={{ paddingLeft: (heading.depth - 2) * 12 }}>
-              <a href={`${basePath}#${heading.slug}`}>
+              <a href={`${deployedBasePath}#${heading.slug}`}>
                 <LatexText text={heading.text} />
               </a>
             </li>

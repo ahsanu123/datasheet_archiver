@@ -9,8 +9,14 @@ import { isValidRawMarkdownRequest } from './src/util/component/index.ts'
 const rootDir = fileURLToPath(new URL('.', import.meta.url))
 const mdDir = path.join(rootDir, 'src/md')
 
-/** Matches the dedicated raw-route paths: `/component/:id/raw` and `/component/:id/:chapter/raw`. */
-const RAW_ROUTE_PATTERN = /^\/component\/([^/]+)(?:\/([^/]+))?\/raw\/?$/
+// Both GitHub Pages (production) and local dev now serve this app from the
+// same `/datasheet_archiver` subpath, so routes/links behave identically in
+// both environments — see `base` below and `src/App.tsx`, which derives its
+// wouter `base` from Vite's `BASE_URL` rather than hardcoding this.
+const BASE_PATH = '/datasheet_archiver'
+
+/** Matches the dedicated raw-route paths: `/component/:id/raw` and `/component/:id/:chapter/raw`, under `BASE_PATH`. */
+const RAW_ROUTE_PATTERN = new RegExp(`^${BASE_PATH}/component/([^/]+)(?:/([^/]+))?/raw/?$`)
 
 function sendNotFound(res: import('node:http').ServerResponse) {
   res.statusCode = 404
@@ -64,16 +70,15 @@ function rawMarkdownDevMiddleware(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
   plugins: [react(), rawMarkdownDevMiddleware()],
-  // GitHub Pages serves this app from a `/datasheet_archiver/` subpath, so the
-  // production build needs that prefix baked into asset URLs. Local dev
-  // (`vite`/`vite serve`) runs at the server root, so keep it unprefixed there
-  // — otherwise `bun run dev` would require visiting `/datasheet_archiver/`
-  // instead of `/`.
-  base: command === 'build' ? '/datasheet_archiver/' : '/',
-}))
+  // Always served under `/datasheet_archiver` — in dev so it matches
+  // production (GitHub Pages serves this app from that subpath), and so
+  // `bun run dev` behaves identically to the deployed site instead of only
+  // breaking once deployed.
+  base: `${BASE_PATH}/`,
+})

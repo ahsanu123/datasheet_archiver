@@ -1,9 +1,8 @@
 import { Route, Router, Switch } from 'wouter'
 import { ComponentPage, ComponentRawView, HomePage } from './components/index.ts'
+import { getDeployBasePath } from './util/url/index.ts'
 
-// Vite's `base` (see vite.config.ts) is the app's deploy path; strip the
-// trailing slash since wouter expects a bare prefix like "/datasheet_archiver".
-const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const base = getDeployBasePath()
 
 function App() {
   return (
