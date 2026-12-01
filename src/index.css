@@ -16,3 +16,8 @@ td {
   padding: 4px 8px;
   text-align: left;
 }
+
+body {
+  max-width: unset;
+  margin: unset;
+}

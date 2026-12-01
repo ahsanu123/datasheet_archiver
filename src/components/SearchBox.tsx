@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react'
+import { type SubmitEvent, useState } from 'react'
 import { useLocation, useSearch } from 'wouter'
 import { buildSearchPath, getSearchParam } from '../util/url/index.ts'
 
@@ -8,21 +8,23 @@ export function SearchBox() {
   const [, navigate] = useLocation()
   const [value, setValue] = useState(() => getSearchParam(search, 'query'))
 
-  function handleSubmit(event: FormEvent) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     navigate(buildSearchPath('/', search, 'query', value))
   }
 
   return (
     <form onSubmit={handleSubmit} role="search">
-      <input
-        type="search"
-        name="query"
-        placeholder="Search components…"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-      />
-      <button type="submit">Search</button>
+      <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <input
+          type="search"
+          name="query"
+          placeholder="Search components…"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+        />
+        <button type="submit">Search</button>
+      </div>
     </form>
   )
 }
