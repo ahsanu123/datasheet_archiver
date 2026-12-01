@@ -1,13 +1,16 @@
-import { Link, useParams } from 'wouter'
+import { Link, useParams, useSearch } from 'wouter'
 import { getComponent } from '../db/index.ts'
 import { getMarkdown, listChapters } from '../md/index.ts'
 import { getComponentBasePath, resolveActiveChapter } from '../util/component/index.ts'
+import { getSearchParam } from '../util/url/index.ts'
 import { MarkdownView } from './MarkdownView.tsx'
+import { RawMarkdownOutput } from './RawMarkdownOutput.tsx'
 import { Toc } from './Toc.tsx'
 
 /** Datasheet viewer: left-hand TOC, right-hand markdown content. Handles both single-page and chaptered components. */
 export function ComponentPage() {
   const { id, chapter } = useParams<{ id: string; chapter?: string }>()
+  const search = useSearch()
   const component = getComponent(id)
 
   if (!component) {
@@ -17,6 +20,15 @@ export function ComponentPage() {
         <Link href="/">Back to search</Link>
       </div>
     )
+  }
+
+  // `?raw=true` is an alternative to the dedicated `/raw` routes for callers
+  // that want raw text but can't (or don't want to) change the path — e.g.
+  // adding a query param to a link they already have. Matches the exact
+  // same chapter validation as `/raw` (no "fall back to first chapter"
+  // leniency), so it 404s on the same inputs the dedicated route would.
+  if (getSearchParam(search, 'raw') === 'true') {
+    return <RawMarkdownOutput componentId={component.id} chapter={chapter} />
   }
 
   const chapters = listChapters(component.id)
