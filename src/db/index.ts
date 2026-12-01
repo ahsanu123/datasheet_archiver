@@ -40,7 +40,7 @@ let dbPromise: Promise<Orama<typeof componentSchema>> | null = null
 export function getComponentDb(): Promise<Orama<typeof componentSchema>> {
   if (!dbPromise) {
     dbPromise = (async () => {
-      const db = await create({ schema: componentSchema })
+      const db = create({ schema: componentSchema })
       for (const component of allComponents) {
         await insert(db, toComponentDocument(component))
       }
