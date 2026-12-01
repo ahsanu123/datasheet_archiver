@@ -11,8 +11,6 @@ const mdDir = path.join(rootDir, 'src/md')
 
 /** Matches the dedicated raw-route paths: `/component/:id/raw` and `/component/:id/:chapter/raw`. */
 const RAW_ROUTE_PATTERN = /^\/component\/([^/]+)(?:\/([^/]+))?\/raw\/?$/
-/** Matches the normal component paths, for the `?raw=true` query-param alias. */
-const COMPONENT_ROUTE_PATTERN = /^\/component\/([^/]+)(?:\/([^/]+))?\/?$/
 
 function sendNotFound(res: import('node:http').ServerResponse) {
   res.statusCode = 404
@@ -36,20 +34,20 @@ function sendRawMarkdown(res: import('node:http').ServerResponse, componentId: s
 }
 
 /**
- * Dev-only middleware so `/component/:id/raw`, `/component/:id/:chapter/raw`,
- * and `?raw=true` on the normal component paths return a true `text/plain`
- * body with no HTML/SPA wrapper — registered via `configureServer` so it
- * runs before Vite's own SPA-fallback middleware, which would otherwise
- * serve `index.html` for all of these paths. Production (GitHub Pages, no
- * server to run middleware on) instead gets the same behavior from
- * pre-generated static files; see `scripts/generate-raw-markdown-files.mjs`.
+ * Dev-only middleware so `/component/:id/raw` and `/component/:id/:chapter/raw`
+ * return a true `text/plain` body with no HTML/SPA wrapper — registered via
+ * `configureServer` so it runs before Vite's own SPA-fallback middleware,
+ * which would otherwise serve `index.html` for these paths. Production
+ * (GitHub Pages, no server to run middleware on) instead gets the same
+ * behavior from pre-generated static files; see
+ * `scripts/generate-raw-markdown-files.mjs`.
  */
 function rawMarkdownDevMiddleware(): Plugin {
   return {
     name: 'raw-markdown-dev-middleware',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const [pathname, queryString] = (req.url ?? '').split('?')
+        const pathname = (req.url ?? '').split('?')[0]
 
         const rawMatch = pathname.match(RAW_ROUTE_PATTERN)
         if (rawMatch) {
@@ -57,16 +55,6 @@ function rawMarkdownDevMiddleware(): Plugin {
           const component = getComponent(decodeURIComponent(id))
           if (!component) return sendNotFound(res)
           return sendRawMarkdown(res, component.id, chapter)
-        }
-
-        if (new URLSearchParams(queryString ?? '').get('raw') === 'true') {
-          const componentMatch = pathname.match(COMPONENT_ROUTE_PATTERN)
-          if (componentMatch) {
-            const [, id, chapter] = componentMatch
-            const component = getComponent(decodeURIComponent(id))
-            if (!component) return sendNotFound(res)
-            return sendRawMarkdown(res, component.id, chapter)
-          }
         }
 
         next()

@@ -11,11 +11,12 @@ import { toComponentDocument } from '../util/orama/index.ts'
 
 import * as avrMcu from './avr-mcu/index.ts'
 import * as displayController from './display-controller/index.ts'
+import * as railToRailOpamp from './rail-to-rail-opamp/index.ts'
 import * as riscMcu from './risc-mcu/index.ts'
 import * as voltageRegulator from './voltage-regulator/index.ts'
 
 /** Every group module registered in the database, in display order. */
-const groupModules = [voltageRegulator, avrMcu, riscMcu, displayController]
+const groupModules = [voltageRegulator, avrMcu, riscMcu, displayController, railToRailOpamp]
 
 export const groups: GroupMeta[] = groupModules.map((mod) => mod.groupMeta)
 
