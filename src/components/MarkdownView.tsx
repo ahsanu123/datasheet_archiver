@@ -7,10 +7,18 @@ import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import { Link } from 'wouter'
+import { getImageUrl } from '../assets/index.ts'
 import { rehypeRawHtmlMath } from '../util/markdown-parser/index.ts'
 
 interface MarkdownViewProps {
   content: string
+  /** Component id, used to resolve image paths that are relative to `src/assets/{componentId}/`. */
+  componentId: string
+}
+
+/** Whether a markdown image `src` is already an absolute/remote reference that shouldn't be resolved against assets. */
+function isAbsoluteSrc(src: string): boolean {
+  return /^([a-z][a-z0-9+.-]*:|\/)/i.test(src)
 }
 
 /**
@@ -19,10 +27,12 @@ interface MarkdownViewProps {
  * `<table>` HTML rather than pipe-table syntax), LaTeX equations
  * (`remark-math` + `rehype-katex` for regular markdown text, plus our own
  * `rehypeRawHtmlMath` for `$...$` found inside that raw HTML, which
- * `remark-math` never sees), heading ids for the TOC, and routing internal
- * links through wouter.
+ * `remark-math` never sees), heading ids for the TOC, routing internal links
+ * through wouter, and resolving images referenced with a path relative to
+ * the component's own `src/assets/{componentId}/` folder (see
+ * `src/assets/index.ts`) to their bundled URL.
  */
-export function MarkdownView({ content }: MarkdownViewProps) {
+export function MarkdownView({ content, componentId }: MarkdownViewProps) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}
@@ -41,6 +51,10 @@ export function MarkdownView({ content }: MarkdownViewProps) {
               {children}
             </a>
           )
+        },
+        img: ({ src, ...props }) => {
+          const resolvedSrc = typeof src === 'string' && !isAbsoluteSrc(src) ? getImageUrl(componentId, src) : src
+          return <img src={resolvedSrc ?? src} {...props} />
         },
       }}
     >

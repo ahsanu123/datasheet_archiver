@@ -14,7 +14,7 @@ import { listChaptersFs, readMarkdownFs } from './rawMarkdownFs.ts'
 import { allComponents } from '../src/db/index.ts'
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url))
-const mdDir = path.join(rootDir, 'src/md')
+const assetsDir = path.join(rootDir, 'src/assets')
 const distDir = path.join(rootDir, 'dist')
 
 function writeRawFile(routeDir, content) {
@@ -24,11 +24,11 @@ function writeRawFile(routeDir, content) {
 
 let fileCount = 0
 for (const component of allComponents) {
-  const chapters = listChaptersFs(mdDir, component.id)
+  const chapters = listChaptersFs(assetsDir, component.id)
 
   if (chapters.length > 0) {
     for (const chapter of chapters) {
-      const content = readMarkdownFs(mdDir, component.id, chapter)
+      const content = readMarkdownFs(assetsDir, component.id, chapter)
       if (content === undefined) continue
       writeRawFile(path.join(distDir, 'component', component.id, chapter), content)
       fileCount += 1
@@ -36,7 +36,7 @@ for (const component of allComponents) {
     continue
   }
 
-  const content = readMarkdownFs(mdDir, component.id, undefined)
+  const content = readMarkdownFs(assetsDir, component.id, undefined)
   if (content === undefined) continue
   writeRawFile(path.join(distDir, 'component', component.id), content)
   fileCount += 1

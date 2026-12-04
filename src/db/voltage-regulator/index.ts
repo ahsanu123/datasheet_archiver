@@ -8,33 +8,18 @@ export const groupMeta: GroupMeta = {
 
 export const components: ComponentMeta[] = [
   {
-    id: 'lm317',
+    id: 'mic5219',
     group: groupMeta.id,
-    series: 'LM317',
-    title: 'LM317 Adjustable Voltage Regulator',
+    series: 'MIC5219',
+    title: 'MIC5219 500 mA Peak Output LDO Regulator',
     description:
-      'A three-terminal adjustable linear voltage regulator capable of supplying 1.5A over a 1.25V to 37V output range.',
-    category: 'Linear Voltage Regulator',
+      'An efficient linear voltage regulator with high peak output current capability (500 mA peak), very low dropout voltage, and better than 1% output voltage accuracy.',
+    category: 'Low Dropout (LDO) Voltage Regulator',
     variables: [
-      { name: 'Output Voltage', value: '1.25V - 37V' },
-      { name: 'Output Current', value: '1.5A' },
-      { name: 'Package', value: 'TO-220' },
-      { name: 'Dropout Voltage', value: '1.5V' },
-    ],
-  },
-  {
-    id: 'lm7805',
-    group: groupMeta.id,
-    series: 'LM7805',
-    title: 'LM7805 5V Fixed Voltage Regulator',
-    description:
-      'A fixed 5V, 1A three-terminal positive voltage regulator with internal thermal overload and short-circuit protection.',
-    category: 'Linear Voltage Regulator',
-    variables: [
-      { name: 'Output Voltage', value: '5V' },
-      { name: 'Output Current', value: '1A' },
-      { name: 'Package', value: 'TO-220' },
-      { name: 'Dropout Voltage', value: '2V' },
+      { name: 'Output Current', value: '500 mA (peak)' },
+      { name: 'Dropout Voltage', value: '500 mV (max) @ full load' },
+      { name: 'Output Accuracy', value: '±1%' },
+      { name: 'Package', value: 'SOT23-5 / VDFN / Thin DFN / MSOP-8' },
     ],
   },
   {

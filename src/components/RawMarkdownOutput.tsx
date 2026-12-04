@@ -1,4 +1,4 @@
-import { getMarkdown, listChapters } from '../md/index.ts'
+import { getMarkdown, listChapters } from '../assets/index.ts'
 import { isValidRawMarkdownRequest } from '../util/component/index.ts'
 
 interface RawMarkdownOutputProps {

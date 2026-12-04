@@ -1,6 +1,6 @@
 import { Link, useParams } from 'wouter'
 import { getComponent } from '../db/index.ts'
-import { getMarkdown, listChapters } from '../md/index.ts'
+import { getMarkdown, listChapters } from '../assets/index.ts'
 import { getComponentBasePath, resolveActiveChapter } from '../util/component/index.ts'
 import { MarkdownView } from './MarkdownView.tsx'
 import { Toc } from './Toc.tsx'
@@ -53,7 +53,7 @@ export function ComponentPage() {
         <Toc content={content} basePath={basePath} chapters={getTocChapters()} />
       </aside>
       <main>
-        <MarkdownView content={content} />
+        <MarkdownView content={content} componentId={component.id} />
       </main>
     </div>
   )

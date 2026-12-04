@@ -2,11 +2,12 @@ import type { GroupId } from '../group/index.ts'
 import type { ComponentVariable } from './ComponentVariable.ts'
 
 /**
- * Metadata describing one component. The actual datasheet content lives as
- * markdown under `src/md/` and is referenced via `id` (see src/md/index.ts).
+ * Metadata describing one component. The actual datasheet content (markdown
+ * plus any images it references) lives under `src/assets/{id}/` and is
+ * referenced via `id` (see src/assets/index.ts).
  */
 export interface ComponentMeta {
-  /** Unique id, also used as the markdown file/folder name under src/md/. */
+  /** Unique id, also used as the asset folder name under src/assets/. */
   id: string
   /** Group this component belongs to, e.g. "voltage-regulator". */
   group: GroupId
@@ -22,8 +23,8 @@ export interface ComponentMeta {
   variables: ComponentVariable[]
   /**
    * Ordered chapter ids when the datasheet is split into multiple pages
-   * (src/md/{id}/{chapter}.md). Omitted/empty when the datasheet is a single
-   * page (src/md/{id}.md).
+   * (src/assets/{id}/{chapter}.md). Omitted/empty when the datasheet is a
+   * single page (src/assets/{id}/{id}.md).
    */
   chapters?: string[]
 }

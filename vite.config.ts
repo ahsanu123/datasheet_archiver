@@ -7,7 +7,7 @@ import { getComponent } from './src/db/index.ts'
 import { isValidRawMarkdownRequest } from './src/util/component/index.ts'
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url))
-const mdDir = path.join(rootDir, 'src/md')
+const assetsDir = path.join(rootDir, 'src/assets')
 
 // Both GitHub Pages (production) and local dev now serve this app from the
 // same `/datasheet_archiver` subpath, so routes/links behave identically in
@@ -25,9 +25,9 @@ function sendNotFound(res: import('node:http').ServerResponse) {
 }
 
 function sendRawMarkdown(res: import('node:http').ServerResponse, componentId: string, chapter: string | undefined) {
-  const chapters = listChaptersFs(mdDir, componentId)
+  const chapters = listChaptersFs(assetsDir, componentId)
   const content = isValidRawMarkdownRequest(chapters, chapter)
-    ? readMarkdownFs(mdDir, componentId, chapters.length > 0 ? chapter : undefined)
+    ? readMarkdownFs(assetsDir, componentId, chapters.length > 0 ? chapter : undefined)
     : undefined
 
   if (content === undefined) {
