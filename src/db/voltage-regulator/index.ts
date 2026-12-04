@@ -39,4 +39,21 @@ export const components: ComponentMeta[] = [
       { name: 'Package', value: 'XDFN6 1.2mm x 1.2mm' },
     ],
   },
+  {
+    id: 'xl4015',
+    group: groupMeta.id,
+    series: 'XL4015',
+    title: 'XL4015 5A 180KHz 36V Buck DC to DC Converter',
+    description:
+      'A 180 KHz fixed-frequency PWM buck (step-down) DC/DC converter capable of driving a 5A load with high efficiency (up to 96%), low ripple, and excellent line and load regulation.',
+    category: 'Switching Voltage Regulator',
+    variables: [
+      { name: 'Input Voltage', value: '8V - 36V' },
+      { name: 'Output Voltage', value: '1.25V - 32V (Adjustable)' },
+      { name: 'Output Current', value: '5A' },
+      { name: 'Switching Frequency', value: '180 KHz (fixed)' },
+      { name: 'Dropout Voltage', value: '0.3V (min)' },
+      { name: 'Package', value: 'TO263-5L' },
+    ],
+  },
 ]
