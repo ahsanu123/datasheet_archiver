@@ -9,11 +9,12 @@ import { create, insert, search, type Orama } from '@orama/orama'
 import type { ComponentMeta, GroupMeta } from '../model/index.ts'
 import { toComponentDocument } from '../util/orama/index.ts'
 
+import * as motorDriver from './motor-driver/index.ts'
 import * as railToRailOpamp from './rail-to-rail-opamp/index.ts'
 import * as voltageRegulator from './voltage-regulator/index.ts'
 
 /** Every group module registered in the database, in display order. */
-const groupModules = [voltageRegulator, railToRailOpamp]
+const groupModules = [voltageRegulator, railToRailOpamp, motorDriver]
 
 export const groups: GroupMeta[] = groupModules.map((mod) => mod.groupMeta)
 
