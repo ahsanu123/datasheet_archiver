@@ -37,4 +37,19 @@ export const components: ComponentMeta[] = [
       { name: 'Package', value: '8-Pin HSOP (PowerPAD)' },
     ],
   },
+  {
+    id: 'tmc2209',
+    group: groupMeta.id,
+    series: 'TMC2209',
+    title: 'TMC2209 Silent Stepper Motor Driver',
+    description:
+      'A two-phase bipolar stepper motor driver with STEP/DIR and single-wire UART interfaces, StealthChop2 quiet operation, SpreadCycle chopper control, StallGuard4 sensorless stall detection, and CoolStep current control.',
+    category: 'Stepper Motor Driver',
+    variables: [
+      { name: 'Operating Supply Voltage', value: '4.75V - 29V' },
+      { name: 'Max Drive Current', value: '2A RMS / 2.8A peak' },
+      { name: 'Microstepping', value: 'Up to 1/256 step with interpolation' },
+      { name: 'Package', value: 'QFN-28 (5 x 5 mm)' },
+    ],
+  },
 ]
