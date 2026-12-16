@@ -47,12 +47,12 @@ export function ComponentPage() {
   return (
     <div style={{ display: 'flex', gap: '2rem' }}>
       <aside
-        style={{ position: 'sticky', top: '1rem', alignSelf: 'flex-start', maxHeight: '100vh', minWidth: '350px', overflowY: 'auto' }}
+        style={{ position: 'sticky', top: '1rem', alignSelf: 'flex-start', maxHeight: '100vh', width: '350px', flexShrink: 0, overflowY: 'auto' }}
       >
         <Link href="/">← Back to search</Link>
         <Toc content={content} basePath={basePath} chapters={getTocChapters()} />
       </aside>
-      <main>
+      <main className="datasheet-content">
         <MarkdownView content={content} componentId={component.id} />
       </main>
     </div>
